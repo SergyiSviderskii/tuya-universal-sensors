@@ -1,7 +1,7 @@
 substitutions:
   hostname: "pir-free-cbu" 
   password_ota: "" 
-  installation_area: "дом - ..."
+  installation_area: "house - ..."
   #key_api: ""  
   static_ip: 192.168.xxx.xxx
   board: "board-tuya-cbu"
