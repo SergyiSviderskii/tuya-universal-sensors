@@ -2,7 +2,7 @@ substitutions:
   hostname: "pir-free-tuwe3s" 
   password_ota: " "  
   #key_api: " "
-  installation_area: "дом - "
+  installation_area: "house - "
   static_ip: 192.168.xxx.xxx
   board: "board-tuya-tuwe3s"
   device_http: "pir-tuya-tuwe3s"
