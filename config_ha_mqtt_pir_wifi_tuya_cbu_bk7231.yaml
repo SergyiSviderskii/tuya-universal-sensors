@@ -1,0 +1,29 @@
+# pir wifi bk7231 tuya cbu
+mqtt:
+  select:
+    - name: "Hold Time"
+      unique_id: "00337a3365f8-select-hold_time"
+      command_topic: "pir-free-cbu/cmd/hold_time"
+      retain: true
+      icon: "mdi:timer-cog-outline"
+      entity_category: "config"
+      options:
+        - "⏱️ 30 sec"
+        - "⏲️ 60 sec"
+        - "🕒 120 sec"
+      device:
+        identifiers: "00337a3365f8"
+
+    - name: "Sensitivity"
+      unique_id: "00337a3365f8-select-sensitivity"
+      command_topic: "pir-free-cbu/cmd/sensitivity"
+      retain: true
+      icon: "mdi:radar"
+      entity_category: "config"
+      options:
+        - "🟢 Low"
+        - "🟡 Medium"
+        - "🔴 High"
+      device:
+        identifiers: "00337a3365f8"
+        
