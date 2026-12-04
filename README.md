@@ -189,7 +189,7 @@ Battery devices wake for only 4–5 seconds. During this window, the TuyaMCU may
 external_components:
   - source:
       type: git
-      url: https://github.com
+      url: https://github.com/SergyiSviderskii/tuya-universal-sensors/edit/main/README.md
     components: [ tuya_uart ]
 
 # Example configuration of the component
