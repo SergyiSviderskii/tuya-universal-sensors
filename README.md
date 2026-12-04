@@ -173,7 +173,7 @@ Battery devices wake for only 4–5 seconds, during which the TuyaMCU may send m
 external_components:
   - source:
       type: git
-      url: https://github.com
+      url: https://github.com/SergyiSviderskii/tuya-universal-sensors/edit/main/README.md
     components: [ pir_water_leak_uart_tuya_component ]
 
 # Example configuration of the component
