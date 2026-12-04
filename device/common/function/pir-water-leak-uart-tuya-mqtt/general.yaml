@@ -193,11 +193,11 @@ sensor:
     force_update: true # Publish even if the value has not changed
     on_value:
       then:
-        # Check for critical battery drain (0%..3%)
+        # Check for critical battery drain (0%..6%)
         - if:
             condition:
               - lambda: |-
-                  return (x >= 0.0 && x <= 3.0);
+                  return (x >= 0.0 && x <= 6.0);
             then:
               - mqtt.publish_json:
                   topic: /power/supply
