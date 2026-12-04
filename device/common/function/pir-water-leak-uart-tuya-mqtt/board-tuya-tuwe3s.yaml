@@ -1,26 +1,26 @@
 substitutions:
   broker: !secret mqtt_broker
 
-
 esp8266:
   board: esp01_1m
-  
-  
-wifi:   
+
+wifi:
   min_auth_mode: WPA2
 
-  
 uart:
   tx_pin: TX
   rx_pin: RX
   baud_rate: 9600
-  rx_buffer_size: 512 # Огромный буфер убережет байты UART, пока ESP ищет Wi-Fi  
-  
-  
+
+pir_water_leak_uart_tuya_component:
+  id: uart_bus
+  # Pass sensor pointers to C++ component via Python codegen
+  pir_leak_sensor: my_physical_pir_leak_sensor
+  pir_leak_battery: battery_sm_pir_leak
+
 sensor:
-  # Физический АЦП замер на вашем делителе
+  # Physical ADC measurement on voltage divider / VCC
   - platform: adc
     id: battery_adc
-    pin: $pin_adc 
-    update_interval: never # Отключен постоянный опрос, чтобы не ловить помехи Wi-Fi
-  
+    pin: $pin_adc
+    update_interval: never # Continuous polling disabled to avoid Wi-Fi RF interference

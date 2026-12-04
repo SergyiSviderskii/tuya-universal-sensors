@@ -6,7 +6,5 @@ substitutions:
   will_message_topic: "$hostname/binary_sensor/motion/state"
   will_message_retain: "true"
   pin_adc: VCC
-  publish_message: "🪫 Заменить батарейки"
-  publish_title: "🚶 Датчик движения $installation_area" 
-  internal: "true"  
- 
+  publish_message: "Replace batteries"
+  internal: "true"
