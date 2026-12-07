@@ -136,7 +136,7 @@ mqtt:
                       #else
                         return true;
                       #endif
-              - delay: 400ms
+                  timeout: 400ms
             else:
               - delay: 250ms
         - lambda: |-
