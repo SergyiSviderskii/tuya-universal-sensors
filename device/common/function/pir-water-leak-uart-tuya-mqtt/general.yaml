@@ -147,13 +147,25 @@ ota:
     id: my_ota
     password: "$password_ota"
 
+# Option 1: Load custom component directly from GitHub (recommended, works out-of-the-box)
 external_components:
   - source:
-      type: local
+      type: git
+      url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
+      ref: main
       path: components/my_components/tuya_uart
     refresh: 1d
     components:
       - pir_water_leak_uart_tuya_component
+
+# Option 2: Use local component folder (uncomment this and comment out Option 1 if modifying C++ code locally)
+# external_components:
+#   - source:
+#       type: local
+#       path: components/my_components/tuya_uart
+#     refresh: 1d
+#     components:
+#       - pir_water_leak_uart_tuya_component  
 
 switch:
   - platform: factory_reset
