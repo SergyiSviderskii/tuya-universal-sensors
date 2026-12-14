@@ -171,6 +171,8 @@ Battery devices wake for only 4–5 seconds, during which the TuyaMCU may send m
 
 ### Alternative: Remote Installation via GitHub Packages (No Manual File Copying)
 
+Note: All three device profiles share the exact same universal configuration file (house-bathhouse.yaml), which automatically adapts to the selected hardware based on the substitutions block.
+
 Instead of manually copying folders to `/config/esphome/`, you can pull the configuration and custom component directly from this GitHub repository. 
 
 Create a new device in ESPHome, make sure all required keys from `secrets.yaml` are added to your local `/config/esphome/secrets.yaml`, and paste the following configuration:
