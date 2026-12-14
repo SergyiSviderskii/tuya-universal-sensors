@@ -1,5 +1,6 @@
 # pir wifi bk7231 tuya cbu
 mqtt:
+  # Replace "00337a3365f8" with your device's actual MAC address (without colons).
   select:
     - name: "Hold Time"
       unique_id: "00337a3365f8-select-hold_time"
