@@ -188,7 +188,7 @@ substitutions:
   device_http: "pir-tuya-tuwe3s"
 
 packages:
-  thermostat_base:
+  sensor_base:
     url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
     ref: main
     files:
@@ -208,7 +208,7 @@ substitutions:
 
 
 packages:
-  thermostat_base:
+  sensor_base:
     url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
     ref: main
     files:
@@ -228,7 +228,7 @@ substitutions:
 
 
 packages:
-  thermostat_base:
+  sensor_base:
     url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
     ref: main
     files:
