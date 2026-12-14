@@ -1,7 +1,7 @@
 # 💧👁️ tuya-universal-sensors
 **Universal ESPHome C++ custom component for TuyaMCU v0 battery-powered water leak and PIR sensors.**
 
-Supports **ESP8266** (`TYWE3S`) and **BK7231N** (`CBU`) via [LibreTiny](https://github.com).
+Supports **ESP8266** (`TYWE3S`) and **BK7231N** (`CBU`) via **LibreTiny**.
 
 Fixes critical issues that break UART communication on battery-powered Tuya devices:
 - Beken bootloader serial noise (garbage bytes on cold boot)
@@ -62,7 +62,7 @@ Key advantages:
 2. Fill in your variables: device name, static IP, MQTT broker, Wi‑Fi credentials.
 3. Flash the device:
    - **ESP8266**: `esptool.py --port /dev/ttyUSB0 write_flash 0x0 firmware.bin`
-   - **BK7231N**: `ltchiptool flash firmware.bin` or the [LibreTiny flasher](https://github.com)
+   - **BK7231N**: `ltchiptool flash firmware.bin` or the **LibreTiny**.
 4. Restore UART TX/RX lines between TuyaMCU and Wi‑Fi chip.
 5. Use the reset button to open the OTA window for future updates.
 
@@ -80,7 +80,7 @@ Battery-powered devices keep the Wi‑Fi module completely powered down until a 
 2. **Apply Stable External Power:** Provide a solid, continuous `3.3V` power supply directly to the Wi‑Fi chip from your USB‑to‑UART adapter (ensure common ground `GND`). Do not rely on the device’s battery lines during this stage.
 3. **Flash the Binary:** Use your standard serial flashing utility:
    - **ESP8266:** `esptool.py --port /dev/ttyUSB0 write_flash 0x0 firmware.bin`
-   - **BK7231N:** `ltchiptool flash firmware.bin` or the [LibreTiny flasher](https://github.com)
+   - **BK7231N:** `ltchiptool flash firmware.bin` or the **LibreTiny**.
 4. **Restore the Bus:** Once successfully flashed, reconnect the UART lines back to the TuyaMCU.
 
 ## 🔘 Device Reset & OTA Firmware Update Logic
@@ -120,7 +120,7 @@ To bypass this and push updates wirelessly, use the **physical reset / pairing b
 
 - **PIR Sensitivity & Hold Time Sync (`0x10` stream command):** Supports two-way synchronization of PIR sensitivity (**DP 9**: Low / Medium / High) and hold time (**DP 10**: 30s / 60s / 120s) via retained MQTT topics (`cmd/sensitivity` and `cmd/hold_time`). If the MQTT cache is empty on boot, the MCU safely falls back to its stored defaults.
 - **MQTT by IP only:** Unlike the ESP8266 variant where a hostname (`homeassistant.local`) works faster, the BK7231N module requires a **direct IP address** for the MQTT broker. Using a hostname causes significant slowdowns due to DNS resolution overhead in the LibreTiny stack during the short 4–5 second wakeup window.
-- **Initial flashing:** Requires `ltchiptool` or the [LibreTiny flasher](https://github.com).
+- **Initial flashing:** Requires `ltchiptool` or the **LibreTiny**.
 - **Bootloader serial noise filtering** is especially important on this platform — see [How It Works](#how-it-works).
 - **OTA and reset logic:** Press reset button → blinking → flash OTA within ~1–3 minutes (`0x03` command with `{0x02}` acknowledgment).
 
