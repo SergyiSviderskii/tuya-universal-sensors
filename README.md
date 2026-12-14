@@ -169,21 +169,69 @@ Battery devices wake for only 4–5 seconds, during which the TuyaMCU may send m
 
 ## How to Use as an External Component
 
-```yaml
-external_components:
-  - source:
-      type: git
-      url: https://github.com/SergyiSviderskii/tuya-universal-sensors/edit/main/README.md
-    components: [ pir_water_leak_uart_tuya_component ]
+### Alternative: Remote Installation via GitHub Packages (No Manual File Copying)
 
-# Example configuration of the component
-pir_water_leak_uart_tuya_component:
-  id: uart_bus
-  pir_leak_sensor: my_physical_pir_leak_sensor
-  pir_leak_battery: battery_sm_pir_leak
-  # Optional (BK7231N / CBU only):
-  pir_time_sensor: ts_pir_time
-  pir_sensitivity_sensor: ts_pir_sensitivity
+Instead of manually copying folders to `/config/esphome/`, you can pull the configuration and custom component directly from this GitHub repository. 
+
+Create a new device in ESPHome, make sure all required keys from `secrets.yaml` are added to your local `/config/esphome/secrets.yaml`, and paste the following configuration:
+
+```yaml
+substitutions:
+  hostname: "pir-free-tuwe3s" 
+  password_ota: " "  
+  #key_api: " "
+  installation_area: "house - "
+  static_ip: 192.168.0.0 # Set the IP address
+  board: "board-tuya-tuwe3s"
+  device_http: "pir-tuya-tuwe3s"
+
+packages:
+  thermostat_base:
+    url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
+    ref: main
+    files:
+      - device/pir-water-leak-uart-tuya-mqtt/house-bathhouse.yaml 
+    refresh: 1d  # Use 'never' to lock the version, or '1d' to check for updates daily
+```
+
+```yaml
+substitutions:
+  hostname: "pir-free-cbu" 
+  password_ota: "" 
+  installation_area: "house - ..."
+  #key_api: ""  
+  static_ip: 192.168.0.0  # Set the IP address
+  board: "board-tuya-cbu"
+  device_http: "pir-board-tuya-cbu"
+
+
+packages:
+  thermostat_base:
+    url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
+    ref: main
+    files:
+      - device/pir-water-leak-uart-tuya-mqtt/house-bathhouse.yaml 
+    refresh: 1d  # Use 'never' to lock the version, or '1d' to check for updates daily
+```
+
+```yaml
+substitutions:
+  hostname: "leak-free-tywe3s"  
+  #password_ota: ""
+  #key_api: ""
+  installation_area: "house - "
+  static_ip: 192.168.0.0 # Set the IP address
+  board: "board-tuya-tuwe3s"
+  device_http: "leak-tuya-tuwe3s"
+
+
+packages:
+  thermostat_base:
+    url: https://github.com/SergyiSviderskii/tuya-universal-sensors.git
+    ref: main
+    files:
+      - device/pir-water-leak-uart-tuya-mqtt/house-bathhouse.yaml 
+    refresh: 1d  # Use 'never' to lock the version, or '1d' to check for updates daily   
 ```
 > **Home Assistant MQTT Select Entities:** Ready-to-use MQTT `select` entity configurations for controlling **Hold Time** and **Sensitivity** on **BK7231N (CBU)** sensors are also included in the repository's Home Assistant configuration folder.
 
