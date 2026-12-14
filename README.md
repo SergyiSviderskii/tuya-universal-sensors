@@ -198,7 +198,7 @@ packages:
 substitutions:
   hostname: "pir-free-cbu" 
   password_ota: "" 
-  installation_area: "house - ..."
+  installation_area: "house - "
   #key_api: ""  
   static_ip: 192.168.0.0  # Set the IP address
   board: "board-tuya-cbu"
