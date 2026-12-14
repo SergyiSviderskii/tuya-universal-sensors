@@ -77,10 +77,10 @@ wifi:
   fast_connect: yes # Fast connect without full channel scan
   post_connect_roaming: false
   manual_ip:
-    static_ip: $static_ip      # Static IP outside DHCP range
-    gateway: 192.168.0.1       # Router gateway IP
+    static_ip: $static_ip     # Device static IP (must match your router's subnet)
+    gateway: 192.168.0.1      # Default gateway IP used in author's network (change if your router uses 192.168.1.1, etc.)
     subnet: 255.255.255.0
-    dns1: 192.168.0.1          # Primary DNS (router)
+    dns1: 192.168.0.1         # Primary DNS server IP (usually same as gateway)
   # use_address: 192.168.0.199
   on_connect:
     - then:
